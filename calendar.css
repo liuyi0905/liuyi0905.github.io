@@ -1,0 +1,77 @@
+:root {
+  color: #23332c;
+  background: #e9eee5;
+  font-family: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 5vw, 64px);
+  background: radial-gradient(ellipse at 12% 0%, #fbf7df, transparent 60%);
+}
+.calendar {
+  width: min(100%, 850px);
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.65fr);
+  border: 1px solid #d2dbcf;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #fafbf7;
+  box-shadow: 0 18px 60px #293e2f16;
+}
+.today {
+  padding: clamp(22px, 4vw, 42px);
+  background: #1d4437;
+  color: #fff;
+}
+.today h1 {
+  margin: 0 0 12px;
+  font: 700 clamp(2.2rem, 5vw, 3.5rem) / 1.15 "Songti SC", "Noto Serif CJK SC", SimSun, serif;
+  letter-spacing: .04em;
+}
+.today time { color: #d3eadc; line-height: 1.6; }
+.calendar > noscript p { margin: 24px; }
+.month { padding: clamp(14px, 3vw, 30px); min-width: 0; }
+.month-header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.month-header h2 { margin: 0; font-size: clamp(1.05rem, 2.4vw, 1.45rem); }
+.month-controls { display: flex; gap: 5px; }
+.month-controls button {
+  min-width: 36px;
+  min-height: 38px;
+  padding: 0 8px;
+  border: 1px solid #cad7ce;
+  border-radius: 8px;
+  background: #fff;
+  color: #235242;
+  font: inherit;
+  font-size: .875rem;
+  cursor: pointer;
+}
+.month-controls button:hover { background: #e3efe8; }
+.month-controls button:focus-visible { outline: 2px solid #286552; outline-offset: 2px; }
+.month-controls button:disabled { color: #53665e; background: #edf2eb; cursor: default; }
+.month-controls #previous, .month-controls #next { font-size: 1.25rem; }
+table { margin-top: 12px; width: 100%; table-layout: fixed; border-spacing: 0; text-align: center; }
+th, td { height: 44px; border-bottom: 1px solid #e8eee6; }
+th { color: #52635b; font-size: .875rem; }
+td { font-variant-numeric: tabular-nums; }
+td:nth-child(n + 6) { color: #586860; }
+td[aria-current="date"] span {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #fff;
+  background: #245c49;
+  font-weight: 720;
+}
+@media (max-width: 650px) {
+  .calendar { grid-template-columns: minmax(0, 1fr); }
+  .today { padding: 20px; }
+  .today h1 { margin-bottom: 6px; }
+}

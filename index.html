@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e9eee5">
+  <meta name="description" content="查看今天的日期，浏览月历。">
+  <title>今日历</title>
+  <link rel="stylesheet" href="./calendar.css">
+  <script defer src="./calendar.js"></script>
+</head>
+<body>
+  <main class="calendar">
+    <header class="today">
+      <h1>今日历</h1>
+      <time id="today" hidden></time>
+    </header>
+    <section class="month" aria-labelledby="month-title" hidden>
+      <header class="month-header">
+        <h2 id="month-title" aria-live="polite"></h2>
+        <div class="month-controls">
+          <button type="button" id="previous" aria-label="上个月">‹</button>
+          <button type="button" id="next" aria-label="下个月">›</button>
+          <button type="button" id="current">回到今天</button>
+        </div>
+      </header>
+      <table aria-labelledby="month-title">
+        <thead>
+          <tr>
+            <th scope="col">一</th><th scope="col">二</th><th scope="col">三</th>
+            <th scope="col">四</th><th scope="col">五</th><th scope="col">六</th><th scope="col">日</th>
+          </tr>
+        </thead>
+        <tbody id="days"></tbody>
+      </table>
+    </section>
+    <noscript><p>请启用 JavaScript 查看日历。</p></noscript>
+  </main>
+</body>
+</html>
