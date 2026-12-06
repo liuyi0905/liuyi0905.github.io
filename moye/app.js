@@ -373,7 +373,10 @@ function refreshMeta(note) {
   }[page]
   if (page === 'article' && note) document.title = displayTitle(note) + ' · 墨页'
   if (openFolder) document.title = openFolder.split('/').at(-1) + ' · 墨页'
-  el('characters').textContent = (note || openFolder || page === 'newarticle' || dirty) && !graphOpen ? Array.from(bodyInput.value).length + ' 字符' : ''
+  if (!el('writing').hidden) {
+    const characters = bodyInput.value.match(/\S/gu)?.length ?? 0
+    el('characters').textContent = characters + ' 字'
+  }
   const timestamp = note?.created ?? note?.updated
   const time = el('note-date')
   el('entry-info-label').textContent = openFolder ? '文件夹介绍' : note?.created != null ? '创建于 ' : '更新于 '

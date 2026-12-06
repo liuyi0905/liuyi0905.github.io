@@ -209,7 +209,7 @@ body:has(.writing:not([hidden])) {
 #save-state { display: flex; flex: 0 0 auto; align-items: center; gap: 5px; color: var(--muted); font-size: .8125rem; }
 #save-state svg { width: 15px; height: 15px; color: var(--accent); }
 #save-state.error { color: #a1384a; }
-#entry-info { color: var(--muted); font-size: .8125rem; }
+#entry-info, #characters { color: var(--muted); font-size: .8125rem; }
 .note-header .note-tag, .graph-header .button { border-color: var(--divider); background: #faf6f0; color: var(--accent-dark); }
 .note-header .note-tag:hover, .graph-header .button:hover { background: var(--accent-soft); border-color: #d3d1e8; }
 .modes { display: flex; gap: 3px; padding: 3px; border: 1px solid var(--divider); border-radius: 9px; background: #f5f0e9; }

@@ -9,7 +9,7 @@
   <title>标签 · 墨页</title>
   <link rel="icon" href="../icon.svg">
   <link rel="stylesheet" href="../vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="../style.css?v=b0d977c7037a">
+  <link rel="stylesheet" href="../style.css?v=19c9b64fa9f2">
   <script defer src="../vendor/marked.js"></script>
   <script defer src="../vendor/purify.js"></script>
   <script defer src="../vendor/katex/katex.min.js"></script>
@@ -97,6 +97,7 @@
               <span id="save-state" role="status"><span data-icon="check"></span><span>已保存</span></span>
               <label id="autosave-setting" hidden><input type="checkbox" id="autosave-toggle" role="switch">自动保存</label>
               <span id="entry-info"><span id="entry-info-label"></span><time id="note-date"></time></span>
+              <span id="characters" title="统计正文源文本中的非空白字符，包含 Markdown 符号">0 字</span>
               <div id="note-tag-tools" class="note-tag-tools">
                 <div id="note-tags" class="note-tags" aria-label="当前笔记的标签"></div>
                 <button class="note-tag edit-tag" id="edit-tag" data-action="edit-tag"></button>
@@ -182,7 +183,7 @@
         <h1 id="empty-title">找不到这篇笔记</h1>
         <div><a class="primary" href="../"><span data-icon="book"></span>返回笔记库</a><button class="button" data-action="import"><span data-icon="upload"></span>导入文件</button></div>
       </section>
-      <footer class="statusbar"><span id="activity" role="status"></span><span id="characters"></span></footer>
+      <footer class="statusbar"><span id="activity" role="status"></span></footer>
     </main>
   </div>
   <input id="files" type="file" multiple hidden>
@@ -202,7 +203,7 @@
     })()
   </script>
   <script type="module">
-    import('../app.js?v=79386bee15df').then(function () {
+    import('../app.js?v=de36a97bcf30').then(function () {
       clearTimeout(window.moyeStartupTimer)
       document.getElementById('startup').hidden = true
       document.body.removeAttribute('data-starting')
