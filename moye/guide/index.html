@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3ed">
+  <meta name="description" content="了解如何在墨页写笔记、整理文件夹、使用双链和备份。">
+  <title>操作指南 · 墨页</title>
+  <link rel="icon" href="../icon.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body class="guide-page">
+  <header class="site-header">
+    <a class="brand" href="../"><img src="../icon.svg" width="32" height="32" alt=""><strong>墨页</strong></a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="../">笔记库</a>
+      <a href="../tags/">标签</a>
+      <a href="../graph/">关系图</a>
+      <a href="./" aria-current="page">操作指南</a>
+    </nav>
+    <a class="primary new" href="../newarticle/">新建笔记</a>
+  </header>
+  <main class="guide-main">
+    <div class="guide-content">
+      <header class="catalog-heading">
+        <h1>操作指南</h1>
+        <p>从写第一篇笔记，到用文件夹、标签和双链整理笔记。</p>
+      </header>
+      <div class="guide-layout">
+        <nav class="guide-toc catalog-panel" aria-label="本页目录">
+          <a href="#writing">新建与保存</a>
+          <a href="#folders">文件夹与标签</a>
+          <a href="#links">双链与关系图</a>
+          <a href="#markdown">Markdown 与公式</a>
+          <a href="#backup">导入与备份</a>
+        </nav>
+        <article class="guide-article catalog-panel markdown">
+          <section id="writing">
+            <h2>新建与保存</h2>
+            <ol>
+              <li>点击顶部的「新建笔记」，填写标题和正文，再点右上角「保存笔记」。同一文件夹内的笔记标题需要区分开。</li>
+              <li>用标题下方的「编辑」「分栏」「预览」切换显示方式。在分栏模式下，改动会即时显示在预览区。</li>
+              <li>编辑已有笔记时，用右上角的「保存」或键盘上的 <kbd>Ctrl</kbd> + <kbd>S</kbd>（Mac 用 <kbd>⌘</kbd> + <kbd>S</kbd>）保存。<kbd>Ctrl</kbd> + <kbd>K</kbd>（Mac 用 <kbd>⌘</kbd> + <kbd>K</kbd>）可跳到搜索框。</li>
+            </ol>
+            <p>已有笔记和文件夹介绍页共用标题下方的「自动保存」开关，默认关闭。开启后，停下输入约半秒就会保存。设置会记在当前浏览器里，新笔记首次创建时需要点「保存笔记」。</p>
+            <p>顶部搜索框默认匹配笔记标题和正文。在搜索框旁选择「仅标题」，可只查笔记名称。也可以在标签页内搜索已筛选的笔记。</p>
+          </section>
+          <section id="folders">
+            <h2>文件夹与标签</h2>
+            <ul>
+              <li>电脑上可以拖动笔记栏右边缘调整宽度，双击边缘可恢复默认宽度。</li>
+              <li>用笔记栏的文件夹加号创建文件夹。在手机上，先点左上方的笔记栏图标。文件夹默认收起，点击名称会展开这一层并打开介绍页。点左侧箭头可只展开或收起这一层，子文件夹需单独点开。</li>
+              <li>在文件夹介绍页直接点击标题可改名，正文可以写 Markdown。点「保存」会一起保存名称和介绍。</li>
+              <li>用文件夹旁的「⋯」新建子文件夹或在其中新建笔记。用笔记页右上角的文件夹图标移动笔记。</li>
+              <li>文件夹旁的「⋯」也可以移动或删除整个目录。移动会带上里面的笔记、子文件夹和介绍。删除前会显示要删除的数量，确认后会同时删除这些内容。</li>
+              <li>打开文件夹里的笔记后，侧栏会展开该笔记所在的目录路径。</li>
+              <li>在笔记标题下点「添加标签」或「编辑标签」。可以逐个添加，也可以用逗号分隔多个标签。点「保存标签」提交，再到<a href="../tags/">标签页</a>筛选笔记。</li>
+            </ul>
+          </section>
+          <section id="links">
+            <h2>双链与关系图</h2>
+            <ul>
+              <li><code>[[背包问题]]</code> 打开对应笔记，<code>[[题解/]]</code> 打开文件夹介绍。用 <code>[[题解/图论/最短路]]</code> 指定多级路径，或用 <code>[[背包问题|复习背包]]</code> 自定义链接文字。</li>
+              <li>遇到同名笔记和文件夹时，末尾的 <code>/</code> 明确指向文件夹。移动或改名后，正文里的旧路径需要手动更新。</li>
+              <li><a href="../graph/">全站关系图</a>显示整个笔记库。在单篇文章编辑区下方展开「文章关系图」，可看它链接到的笔记和链接到它的笔记。双链保存后会反映在关系图中。</li>
+              <li>点击图中的节点打开笔记，拖动画布可平移，滚轮或右下角按钮可缩放。</li>
+            </ul>
+          </section>
+          <section id="markdown">
+            <h2>Markdown 与公式</h2>
+            <p>标题、任务列表、表格、引用和删除线都能直接使用。编辑器工具栏的「?」可打开语法速查，也可以查阅<a href="https://help.luogu.com.cn/rules/academic/handbook/markdown">洛谷 Markdown 格式手册</a>。</p>
+            <table>
+              <thead><tr><th scope="col">功能</th><th scope="col">写法</th></tr></thead>
+              <tbody>
+                <tr><td>KaTeX 公式</td><td>行内用 <code>$x_i^2$</code> 或 <code>\(x_i^2\)</code>。独立公式用 <code>$$ … $$</code> 或 <code>\[ … \]</code>，多行公式的起止符各占一行。</td></tr>
+                <tr><td>代码块</td><td>在三反引号后写语言，如 <code>cpp</code>、<code>python</code>。省略时使用 C++。加 <code>line-numbers lines=2-4</code> 可显示行号和高亮。</td></tr>
+                <tr><td>表格</td><td>在单元格中单独写 <code>^</code> 可向上合并，写 <code>&lt;</code> 可向左合并。表格前加 <code>::cute-table{tuack}</code> 可使用 Tuack 格式。</td></tr>
+                <tr><td>对齐与引言</td><td>以 <code>:::align{center}</code>、<code>:::align{right}</code> 或 <code>:::epigraph[署名]</code> 开始，以 <code>:::</code> 结束。</td></tr>
+                <tr><td>折叠框</td><td>以 <code>:::info[标题]</code> 或 <code>:::success[标题]</code> 开始，以 <code>:::</code> 结束。也支持 <code>warning</code>、<code>error</code> 和 <code>{open}</code>。嵌套时可给外层多加一个冒号。</td></tr>
+                <tr><td>视频和洛谷链接</td><td>可写 <code>![讲解](bilibili:BV1xx411c7mD?p=2&amp;t=10)</code>，预览时点击「加载视频」。题目和用户链接可写成 <code>[题目](luogu://problem/P1000)</code> 和 <code>@[用户名](luogu://user/123)</code>。</td></tr>
+                <tr><td>常用 HTML</td><td>可在正文里使用 <code>&lt;details&gt;</code>、<code>&lt;table&gt;</code>、<code>&lt;mark&gt;</code>、<code>&lt;sub&gt;</code> 和 <code>&lt;sup&gt;</code> 等标签。预览会过滤脚本、内嵌网页、内联样式和事件属性。</td></tr>
+              </tbody>
+            </table>
+          </section>
+          <section id="backup">
+            <h2>导入与备份</h2>
+            <p class="guide-callout">笔记和文件夹存在当前浏览器里。换设备、换浏览器或清除网站数据前，请先导出整库 JSON 备份。</p>
+            <ul>
+              <li>在笔记栏点「导入文件」，选择一个墨页 JSON 备份，或批量选择 <code>.md</code>、<code>.markdown</code>、<code>.txt</code>、<code>.html</code>、<code>.htm</code> 文档。</li>
+              <li>手机上如果「最近」里没有文件，请切换到「浏览」，在「下载」目录或实际保存的位置选择文件。</li>
+              <li>点击「确认覆盖」后，当前笔记、文件夹、介绍和标签都会被导入内容替换。导入前可用右上角「导出」→「全部笔记备份（.json）」保留当前笔记库。</li>
+              <li>在单篇笔记页选「当前笔记（.md）」可下载该篇的 Markdown 正文。</li>
+            </ul>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

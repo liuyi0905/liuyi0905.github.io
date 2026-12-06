@@ -2,7 +2,7 @@
 
 打开网页就能写作的 Markdown 笔记工具，支持实时分栏预览、KaTeX 公式、常用 HTML、全文搜索、双链、关系图、多级文件夹和标签。
 
-[打开墨页](https://liuyi0905.github.io/) · [操作指南](https://liuyi0905.github.io/guide/)
+[打开墨页](https://liuyi0905.github.io/moye/) · [操作指南](https://liuyi0905.github.io/moye/guide/)
 
 ## 使用与备份
 
@@ -11,7 +11,7 @@
 - 「导出」可以下载当前笔记的 `.md` 文件，或用单个 `.json` 文件备份全部笔记、文件夹介绍及标签。旧版 JSON 备份也可以导入。
 - 笔记保存在当前网址对应的浏览器存储里。换设备、浏览器或网址时，先导出 JSON 备份，再导入新的使用环境。清除站点数据前也请先备份。
 
-首页 `/` 是笔记库，`/tags/` 是标签索引，`/graph/` 是关系图，`/newarticle/` 是新建笔记页。单篇笔记和文件夹介绍分别使用 `/article/?id=…` 与 `/folder/?path=…`。这些地址可以收藏，用同一个浏览器打开即可继续编辑。
+首页 `/moye/` 是笔记库，`/moye/tags/` 是标签索引，`/moye/graph/` 是关系图，`/moye/newarticle/` 是新建笔记页。单篇笔记和文件夹介绍分别使用 `/moye/article/?id=…` 与 `/moye/folder/?path=…`。旧地址会跳转到新路径，同一浏览器可继续读取已有笔记。
 
 ## 标签
 
@@ -53,7 +53,7 @@
 
 本项目由静态 HTML、CSS 和 JavaScript 组成。Markdown 和 KaTeX 渲染依赖已放在 `vendor/` 目录，开发时无需安装前端依赖或执行构建。
 
-在仓库根目录运行以下命令，然后打开 [本地预览](http://localhost:3000/)。
+在仓库根目录运行以下命令，然后打开 [本地预览](http://localhost:3000/moye/)。
 
 ```bash
 python3 -m http.server 3000 --bind 127.0.0.1
@@ -61,8 +61,8 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 | 文件 | 用途 |
 | --- | --- |
-| 各目录的 `index.html` | GitHub Pages 可直接访问的页面入口 |
-| `workspace.html` | 共用的页面模板，修改后运行 `node scripts/build-pages.mjs` 更新各页面入口 |
+| `moye/` 内各目录的 `index.html` | GitHub Pages 可直接访问的页面入口 |
+| `moye/workspace.html` | 共用的页面模板，修改后运行 `node scripts/build-pages.mjs` 更新各页面入口 |
 | `style.css` | 页面样式和响应式布局 |
 | `app.js` | 编辑、搜索、预览及导入导出的交互 |
 | `graph.mjs` | 图谱数据、布局与画布交互 |
@@ -73,4 +73,4 @@ python3 -m http.server 3000 --bind 127.0.0.1
 
 ## 发布
 
-GitHub Pages 从本仓库的 `main` 分支根目录发布。将验证好的改动合入 `main` 后，可以在仓库的 [Actions](https://github.com/liuyi0905/liuyi0905.github.io/actions) 页面查看发布状态。
+GitHub Pages 从本仓库的 `main` 分支根目录发布，墨页位于 `moye/` 目录。将验证好的改动合入 `main` 后，可以在仓库的 [Actions](https://github.com/liuyi0905/liuyi0905.github.io/actions) 页面查看发布状态。
