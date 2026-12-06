@@ -374,7 +374,7 @@ function refreshMeta(note) {
   if (page === 'article' && note) document.title = displayTitle(note) + ' · 墨页'
   if (openFolder) document.title = openFolder.split('/').at(-1) + ' · 墨页'
   if (!el('writing').hidden) {
-    const characters = bodyInput.value.match(/\S/gu)?.length ?? 0
+    const characters = Array.from(bodyInput.value).length
     el('characters').textContent = characters + ' 字'
   }
   const timestamp = note?.created ?? note?.updated
