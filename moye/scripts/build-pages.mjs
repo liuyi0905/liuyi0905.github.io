@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
 import { readFile, writeFile } from 'node:fs/promises'
 
-const appRoot = new URL('../moye/', import.meta.url)
+const appRoot = new URL('../', import.meta.url)
 const workspace = await readFile(new URL('workspace.html', appRoot), 'utf8')
 const routes = {
   home: '墨页 · 笔记库',
