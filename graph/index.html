@@ -9,7 +9,7 @@
   <title>关系图 · 墨页</title>
   <link rel="icon" href="../icon.svg">
   <link rel="stylesheet" href="../vendor/katex/katex.min.css">
-  <link rel="stylesheet" href="../style.css?v=d4122265c38a">
+  <link rel="stylesheet" href="../style.css?v=b0d977c7037a">
   <script defer src="../vendor/marked.js"></script>
   <script defer src="../vendor/purify.js"></script>
   <script defer src="../vendor/katex/katex.min.js"></script>
@@ -24,7 +24,14 @@
       <a href="../guide/">操作指南</a>
     </nav>
     <div class="site-actions">
-      <form class="search" id="site-search" role="search"><span data-icon="search"></span><input id="search" type="search" placeholder="搜索笔记" aria-label="搜索笔记" autocomplete="off"></form>
+      <form class="search" id="site-search" role="search">
+        <span data-icon="search"></span>
+        <input id="search" type="search" placeholder="搜索笔记" aria-label="搜索笔记" autocomplete="off">
+        <select id="search-scope" aria-label="搜索范围">
+          <option value="all">标题＋内容</option>
+          <option value="title">仅标题</option>
+        </select>
+      </form>
       <a class="primary new" href="../newarticle/" data-nav="newarticle" aria-label="新建笔记"><span data-icon="plus"></span><span class="new-label">新建笔记</span></a>
     </div>
   </header>
@@ -195,7 +202,7 @@
     })()
   </script>
   <script type="module">
-    import('../app.js?v=e9cbade5f6d7').then(function () {
+    import('../app.js?v=79386bee15df').then(function () {
       clearTimeout(window.moyeStartupTimer)
       document.getElementById('startup').hidden = true
       document.body.removeAttribute('data-starting')

@@ -48,6 +48,7 @@ const date = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 
 const titleInput = el('title')
 const bodyInput = el('body')
 const searchInput = el('search')
+const searchScope = el('search-scope')
 const dialog = el('dialog')
 const markdownPreview = el('preview')
 let page = document.body.dataset.page
@@ -65,6 +66,7 @@ let mode = mobile.matches ? 'edit' : 'split'
 const expandedFolders = new Set()
 const selectedTag = page === 'tags' ? tagKey(params.get('tag')) : ''
 searchInput.value = params.get('q') ?? ''
+searchScope.value = params.get('scope') === 'title' ? 'title' : 'all'
 let graphs
 let articleGraph
 let graphNotes = []
@@ -224,9 +226,10 @@ function refreshList() {
   el('notes-heading').textContent = query ? '搜索结果' : '全部笔记'
   el('note-count').textContent = notes.length
   const rows = el('notes')
-  const matches = query
-    ? notes.filter(note => (notePath(note) + '\n' + note.body + '\n' + note.tags.join('\n')).toLocaleLowerCase().includes(query))
-    : notes
+  const searchBody = searchScope.value !== 'title'
+  const matches = query ? notes.filter(note =>
+    displayTitle(note).toLocaleLowerCase().includes(query)
+    || (searchBody && note.body.toLocaleLowerCase().includes(query))) : notes
   if (query) {
     el('note-count').textContent = matches.length
     rows.replaceChildren(...matches.map(note => noteButton(note, true)))
@@ -1235,12 +1238,20 @@ document.addEventListener('visibilitychange', () => {
   if (document.hidden) flushAutosave()
 })
 searchInput.addEventListener('input', refreshList)
+searchScope.addEventListener('change', () => {
+  refreshList()
+  if (page === 'home' || page === 'tags') {
+    history.replaceState(null, '', pageUrl(page, { ...searchParams(), tag: selectedTag }))
+  }
+})
+function searchParams() {
+  return { q: searchInput.value.trim(), scope: searchScope.value === 'title' ? 'title' : '' }
+}
 el('site-search').addEventListener('submit', event => {
   event.preventDefault()
-  const q = searchInput.value.trim()
   if (page === 'home' || page === 'tags') {
-    history.replaceState(null, '', pageUrl(page, { q, tag: selectedTag }))
-  } else location.assign(pageUrl('home', { q }))
+    history.replaceState(null, '', pageUrl(page, { ...searchParams(), tag: selectedTag }))
+  } else location.assign(pageUrl('home', searchParams()))
 })
 el('graph-query').addEventListener('input', refreshGraphList)
 el('graph-isolates').addEventListener('change', refreshGraph)
