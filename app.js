@@ -43,6 +43,7 @@ function iconMarkup(name) { return '<span data-icon="' + name + '">' + svg(name)
 for (const item of document.querySelectorAll('[data-icon]')) item.innerHTML = svg(item.dataset.icon)
 
 const mobile = matchMedia('(max-width: 720px)')
+setupLibraryResizer()
 const date = new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' })
 const titleInput = el('title')
 const bodyInput = el('body')
@@ -433,6 +434,78 @@ function showLibrary(open, focus = true) {
   if (!mobile.matches) return
   if (open) document.querySelector('.close-library').focus()
   else if (focus) toggle.focus()
+}
+function setupLibraryResizer() {
+  const handle = el('library-resizer')
+  const sidebar = el('library')
+  const workspace = sidebar.parentElement
+  const storage = 'linjian.libraryWidth'
+  const min = 180
+  const max = () => Math.min(480, Math.floor(workspace.clientWidth * .42))
+  const current = () => Math.round(sidebar.getBoundingClientRect().width)
+  let drag
+  let preferred
+  try {
+    const saved = Number(localStorage.getItem(storage))
+    if (Number.isFinite(saved) && saved >= min) preferred = saved
+  } catch {
+    // Resizing still works when storage is disabled.
+  }
+  function applyWidth() {
+    if (preferred === undefined) workspace.style.removeProperty('--library-width')
+    else workspace.style.setProperty('--library-width', preferred + 'px')
+    if (mobile.matches) return
+    handle.setAttribute('aria-valuemax', String(max()))
+    handle.setAttribute('aria-valuenow', String(current()))
+  }
+  function setWidth(width) {
+    preferred = width === undefined ? undefined : Math.max(min, Math.min(max(), Math.round(width)))
+    applyWidth()
+  }
+  function persist() {
+    try {
+      if (preferred === undefined) localStorage.removeItem(storage)
+      else localStorage.setItem(storage, String(preferred))
+    } catch {
+      // The current page keeps the chosen width.
+    }
+  }
+  handle.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0 || drag) return
+    drag = { id: event.pointerId, x: event.clientX, width: current(), preferred }
+    handle.setPointerCapture(event.pointerId)
+    document.body.classList.add('library-resizing')
+  })
+  handle.addEventListener('pointermove', event => {
+    if (drag?.id !== event.pointerId || mobile.matches) return
+    setWidth(drag.width + event.clientX - drag.x)
+  })
+  handle.addEventListener('pointerup', event => {
+    if (drag?.id !== event.pointerId) return
+    persist()
+    drag = undefined
+    document.body.classList.remove('library-resizing')
+  })
+  handle.addEventListener('lostpointercapture', event => {
+    if (drag?.id !== event.pointerId) return
+    preferred = drag.preferred
+    drag = undefined
+    document.body.classList.remove('library-resizing')
+    applyWidth()
+  })
+  handle.addEventListener('keydown', event => {
+    const widths = { ArrowLeft: current() - 16, ArrowRight: current() + 16, Home: min, End: max() }
+    if (!Object.hasOwn(widths, event.key)) return
+    event.preventDefault()
+    setWidth(widths[event.key])
+    persist()
+  })
+  handle.addEventListener('dblclick', () => {
+    setWidth(undefined)
+    persist()
+  })
+  window.addEventListener('resize', applyWidth)
+  applyWidth()
 }
 function selectNote(note) {
   if (!note) return

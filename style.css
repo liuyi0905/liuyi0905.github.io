@@ -56,7 +56,20 @@ button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visib
 button svg, [data-icon] svg { width: 18px; height: 18px; }
 [data-icon] { display: inline-flex; align-items: center; flex: 0 0 auto; }
 [hidden] { display: none !important; }
-.workspace { display: grid; grid-template-columns: 238px minmax(0, 1fr); min-height: 0; }
+.workspace {
+  --library-default-width: 238px;
+  display: grid; grid-template-columns: clamp(180px, var(--library-width, var(--library-default-width)), min(480px, 42%)) minmax(0, 1fr);
+  min-height: 0;
+}
+.library-resizer {
+  position: absolute; z-index: 2; top: 0; bottom: 0; right: -5px; width: 10px;
+  cursor: col-resize; touch-action: none;
+}
+.library-resizer::after {
+  content: ""; position: absolute; inset: 0 3px; border-radius: 2px; pointer-events: none;
+}
+.library-resizer:is(:hover, :focus-visible)::after, .library-resizing .library-resizer::after { background: var(--accent); }
+.library-resizing, .library-resizing * { cursor: col-resize !important; user-select: none !important; }
 .workspace a, .site-header a { text-decoration: none; }
 
 .primary, .button, .icon, .modes button {
@@ -75,6 +88,7 @@ button svg, [data-icon] svg { width: 18px; height: 18px; }
 .search input:focus-visible { outline: 0; }
 
 .library {
+  position: relative;
   --library-ink: #35323c;
   --library-muted: #68616c;
   --library-line: #eae4db;
@@ -384,13 +398,14 @@ dialog::backdrop { background: #2623376b; }
 
 @media (max-width: 1000px) {
   :root { --gutter: 19px; --paper-inset: 20px; }
-  .workspace { grid-template-columns: 220px minmax(0, 1fr); }
+  .workspace { --library-default-width: 220px; }
   .graph-grid { grid-template-columns: minmax(0, 1fr) 176px; }
   .pane-header { padding-inline: 8px; }
 }
 @media (max-width: 720px) {
   :root { --gutter: 10px; --paper-inset: 15px; }
   .workspace { display: block; min-height: 0; }
+  .library-resizer { display: none; }
   main { height: 100%; }
   .library { position: fixed; inset: 0 auto 0 0; width: min(280px, 85vw); z-index: 3; visibility: hidden; }
   .library.open { visibility: visible; }
